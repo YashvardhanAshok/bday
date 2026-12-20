@@ -5,7 +5,7 @@
 const BirthdayMusic = (() => {
   'use strict';
 
-  const VOLUME = 0.55;                                   // overall loudness of the music
+  const VOLUME = 1;                                   // overall loudness of the music
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   const musicBtn = document.getElementById('music-btn');
   const TAP_EVENTS = ['pointerdown', 'keydown', 'touchstart'];
