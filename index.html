@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A little birthday surprise for Anushka.">
+  <title>A Little Birthday Wish</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Decorative floating hearts and stars (filled in by script.js) -->
+  <div class="bg-layer" id="bg" aria-hidden="true"></div>
+  <!-- Confetti, stars and sparkles are drawn on this canvas -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <!-- Music on/off toggle -->
+  <button class="btn btn-ghost music-btn" id="music-btn" type="button">♪ Music on</button>
+
+  <main class="stage">
+
+    <!-- 1. Welcome -->
+    <section class="screen active" id="welcome" aria-labelledby="welcome-title">
+      <div class="inner">
+        <h1 id="welcome-title" tabindex="-1">Hey Anushka!</h1>
+        <p class="lead">Someone has a little birthday surprise for you...</p>
+        <button class="btn btn-primary pulse" data-go="cake">Open Your Surprise</button>
+      </div>
+    </section>
+
+    <!-- 2. Birthday cake: the main interaction -->
+    <section class="screen" id="cake" aria-labelledby="cake-title">
+      <div class="inner">
+        <h2 id="cake-title" class="visually-hidden" tabindex="-1">Birthday cake</h2>
+        <p id="cake-msg" class="instruction" role="status">Make a wish and blow out the candle!</p>
+
+        <div class="cake" id="cake-art" role="img" aria-label="A birthday cake with one lit candle">
+          <div class="candle">
+            <div class="flame" id="flame"><div class="flame-core"></div></div>
+            <div class="smoke" id="smoke" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
+          <div class="tier top"></div>
+          <div class="tier bottom"></div>
+          <div class="plate"></div>
+        </div>
+
+        <div class="controls">
+          <button class="btn btn-primary" id="mic-btn">Turn On Microphone</button>
+          <button class="btn" id="blow-btn">Blow the Candle</button>
+        </div>
+        <p id="mic-note" class="note" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- 3. The birthday message -->
+    <section class="screen" id="message" aria-labelledby="message-title">
+      <article class="inner letter">
+        <h2 id="message-title" tabindex="-1">Happy Birthday, Anushka!</h2>
+        <p>May this new year of your life bring you beautiful surprises, exciting opportunities, little moments of happiness, and countless reasons to smile.</p>
+        <p>I hope this year becomes the beginning of a wonderful new chapter you’ve been looking forward to. May you find the courage to chase the things you dream about and the happiness you truly deserve.</p>
+        <p>Wishing you a lovely birthday and an amazing year ahead!</p>
+        <p class="sign-off">Have the sweetest birthday!</p>
+        <button class="btn btn-primary" data-go="final">Continue</button>
+      </article>
+    </section>
+
+    <!-- 4. Final greeting -->
+    <section class="screen" id="final" aria-labelledby="final-title">
+      <div class="inner">
+        <div class="sparkle-badge" aria-hidden="true">✦</div>
+        <h2 id="final-title" class="greeting" tabindex="-1">Happy Birthday, Anushka</h2>
+        <button class="btn btn-ghost" id="again">Make Another Wish</button>
+      </div>
+      <p class="signature">A little birthday wish, just for you.</p>
+    </section>
+
+  </main>
+
+  <script src="music.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

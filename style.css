@@ -1,0 +1,245 @@
+/* A Little Birthday Wish: styles
+   Palette: blush, cream, lavender and champagne gold.
+   Type: a classic serif for headings, system sans-serif for everything else. */
+
+:root {
+  --blush: #f5c7d3;
+  --blush-deep: #e6a1b5;
+  --cream: #fff7ef;
+  --lavender: #dacdf0;
+  --champagne: #cfa96b;
+  --plum: #6e4a6a;
+  --ink: #5d4b61;
+  --serif: "Iowan Old Style", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(170deg, var(--cream) 0%, #fbe6ec 55%, #eee6fb 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--plum);
+}
+h1 { font-size: clamp(2.3rem, 9vw, 3.8rem); }
+h2 { font-size: clamp(1.8rem, 6.5vw, 2.6rem); }
+h1:focus, h2:focus { outline: none; }   /* headings receive focus programmatically */
+p { line-height: 1.7; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Screens ---------- */
+.stage { position: relative; z-index: 1; min-height: 100vh; min-height: 100dvh; }
+
+.screen {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: 32px 22px;
+  text-align: center;
+  overflow-y: auto;
+  opacity: 0; visibility: hidden; transform: translateY(14px);
+  transition: opacity .9s ease, transform .9s ease, visibility .9s;
+}
+.screen.active { opacity: 1; visibility: visible; transform: none; }
+
+.inner {
+  margin: auto;                       /* centred vertically; scrolls from the top when tall */
+  width: min(100%, 560px);
+  display: flex; flex-direction: column; align-items: center; gap: 22px;
+}
+
+.signature {
+  position: absolute; left: 0; right: 0;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  margin: 0;
+  font-style: italic; font-size: .95rem; opacity: .85;
+}
+
+.lead { max-width: 28ch; font-size: clamp(1rem, 4vw, 1.2rem); }
+.instruction {
+  font-family: var(--serif); font-size: clamp(1.1rem, 4.5vw, 1.4rem);
+  color: var(--plum); min-height: 2em;
+}
+.note { min-height: 1.5em; max-width: 34ch; font-size: .92rem; opacity: .85; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  min-height: 48px; padding: 12px 26px;
+  font: inherit; font-size: 1rem; color: var(--plum);
+  background: #fffdf9;
+  border: 1px solid var(--champagne); border-radius: 999px;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.btn:hover, .btn:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(207, 169, 107, .25); }
+.btn:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
+.btn:disabled { opacity: .55; cursor: default; transform: none; box-shadow: none; }
+.btn[hidden] { display: none; }
+.btn-primary { background: var(--blush); border-color: transparent; font-weight: 600; }
+.btn-ghost { background: transparent; }
+.controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.pulse { animation: pulse 2.8s ease-in-out infinite; }
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 199, 211, .7); }
+  50%      { box-shadow: 0 0 0 12px rgba(245, 199, 211, 0); }
+}
+
+/* ---------- Birthday cake ---------- */
+.cake { position: relative; width: min(70vw, 280px); height: 250px; margin-top: 40px; }
+
+.plate {
+  position: absolute; left: -8%; right: -8%; bottom: 0; height: 26px;
+  border-radius: 50%; background: #eadfcb;
+  box-shadow: 0 10px 20px rgba(110, 74, 106, .16);
+}
+.tier { position: absolute; left: 0; right: 0; }
+.tier.bottom {
+  bottom: 16px; height: 104px; border-radius: 22px 22px 28px 28px;
+  background: linear-gradient(180deg, #f8d3dd, var(--blush-deep));
+}
+.tier.top {
+  left: 16%; right: 16%; bottom: 118px; height: 78px; border-radius: 20px 20px 24px 24px;
+  background: linear-gradient(180deg, #fffdf8, var(--lavender));
+}
+.tier::before {                       /* frosting scallops along the top edge */
+  content: ""; position: absolute; left: -3%; right: -3%; top: -9px; height: 20px;
+  background: radial-gradient(circle at 50% 0, #fff 11px, transparent 12px) 0 0 / 24px 20px repeat-x;
+}
+.tier.bottom::after {                 /* champagne ribbon */
+  content: ""; position: absolute; left: 0; right: 0; top: 48%; height: 6px;
+  background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+}
+.candle {
+  position: absolute; left: 50%; bottom: 196px; width: 12px; height: 46px; margin-left: -6px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(90deg, #fffaf0, #f1dcb0 60%, #e6c996);
+}
+
+/* Flame: the outer element handles the blow-out, the inner one handles the flicker */
+.flame {
+  position: absolute; left: 50%; bottom: 100%; width: 22px; height: 34px;
+  margin-left: -11px; margin-bottom: 2px; transform-origin: 50% 100%;
+  transition: opacity .7s ease, transform .9s cubic-bezier(.3, .6, .4, 1);
+}
+.flame-core {
+  width: 100%; height: 100%;
+  border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse at 50% 70%, #fffbe6 0%, #ffd77e 45%, #ff9d5c 90%);
+  box-shadow: 0 0 16px 6px rgba(255, 200, 120, .45);
+  transform-origin: 50% 100%;
+  animation: flicker 1.6s ease-in-out infinite alternate;
+}
+.flame.out { opacity: 0; transform: translateY(-16px) scale(.25); }
+@keyframes flicker {
+  0%   { transform: scale(1, 1) rotate(-1.5deg); }
+  50%  { transform: scale(.92, 1.06) rotate(1.5deg); }
+  100% { transform: scale(1.04, .96) rotate(-.5deg); }
+}
+
+/* Smoke rises from where the flame was */
+.smoke { position: absolute; left: 50%; bottom: 100%; width: 0; height: 0; pointer-events: none; }
+.smoke span {
+  position: absolute; left: -12px; bottom: 6px; width: 24px; height: 24px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(190, 178, 200, .75) 0%, rgba(190, 178, 200, 0) 70%);
+  opacity: 0; filter: blur(2px);
+}
+.smoke span:nth-child(2) { left: -2px; }
+.smoke span:nth-child(3) { left: -22px; }
+.smoke.puff span { animation: rise 2.8s ease-out forwards; }
+.smoke.puff span:nth-child(2) { animation-delay: .3s; }
+.smoke.puff span:nth-child(3) { animation-delay: .6s; }
+@keyframes rise {
+  0%   { opacity: 0; transform: translate(0, 0) scale(.5); }
+  20%  { opacity: .9; }
+  100% { opacity: 0; transform: translate(12px, -90px) scale(2.6); }
+}
+
+/* Gentle bounce when the candle goes out */
+.cake.joy { animation: joy 1.4s ease; }
+@keyframes joy {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.05) translateY(-6px); }
+  70%  { transform: scale(.99); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Birthday message ---------- */
+.letter { align-items: stretch; text-align: left; gap: 16px; }
+.letter h2 { text-align: center; }
+.letter .sign-off {
+  text-align: center; font-family: var(--serif); font-style: italic;
+  font-size: 1.15rem; color: #a06a8c;
+}
+.letter .btn { align-self: center; margin-top: 8px; }
+.screen.active .letter > * { animation: fadeUp .9s ease both; }
+.screen.active .letter > :nth-child(2) { animation-delay: .25s; }
+.screen.active .letter > :nth-child(3) { animation-delay: .5s; }
+.screen.active .letter > :nth-child(4) { animation-delay: .75s; }
+.screen.active .letter > :nth-child(5) { animation-delay: 1s; }
+.screen.active .letter > :nth-child(6) { animation-delay: 1.25s; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Final greeting ---------- */
+.sparkle-badge { font-size: 2rem; color: var(--champagne); animation: twinkle 3.2s ease-in-out infinite; }
+.greeting {
+  font-size: clamp(2.2rem, 10vw, 3.6rem);
+  background: linear-gradient(100deg, #b98a5e 20%, #fff1d2 40%, #d9b98a 60%, #b98a5e 80%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  animation: shimmer 6s ease-in-out infinite alternate;
+}
+@keyframes shimmer {
+  from { background-position: 0% 0; }
+  to   { background-position: 100% 0; }
+}
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0); opacity: .75; }
+  50%      { transform: scale(1.2) rotate(18deg); opacity: 1; }
+}
+
+/* ---------- Background decoration and celebration canvas ---------- */
+.bg-layer { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.bg-layer span {
+  position: absolute; bottom: -40px; left: var(--x);
+  font-size: var(--s); color: var(--c); opacity: 0;
+  animation: drift var(--t) linear var(--d) infinite;
+}
+@keyframes drift {
+  0%   { transform: translateY(0) rotate(0); opacity: 0; }
+  15%  { opacity: .85; }
+  85%  { opacity: .75; }
+  100% { transform: translateY(-115vh) rotate(45deg); opacity: 0; }
+}
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+
+/* ---------- Music toggle ---------- */
+.music-btn {
+  position: fixed; z-index: 6;
+  top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px;
+  min-height: 40px; padding: 8px 16px; font-size: .88rem;
+}
+
+/* ---------- Accessibility: reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .smoke.puff span { opacity: .35; transform: translate(0, -30px) scale(1.6); }   /* static wisp */
+  .bg-layer { display: none; }
+  .greeting { background: none; color: var(--plum); }
+}
